@@ -8,7 +8,7 @@
       <div
         role="dialog"
         aria-modal="true"
-        :aria-label="isLoginMode ? 'Sign in' : 'Create account'"
+        :aria-label="isLoginMode ? 'Log in' : 'Create account'"
         class="auth-modal__panel"
       >
         <div class="auth-modal__logo">
@@ -31,7 +31,7 @@
         <div class="auth-modal__body">
           <div class="auth-modal__heading">
             <h2 class="auth-modal__title">
-              {{ isLoginMode ? 'Sign In' : 'Create Account' }}
+              {{ isLoginMode ? 'Log in' : 'Create Account' }}
             </h2>
             <p class="auth-modal__subtitle">
               {{ isLoginMode ? 'Access your account' : 'Join the platform' }}
@@ -158,16 +158,19 @@ const finishAuthentication = () => {
 };
 
 const login = async (form: LoginDto) => {
+  console.log(form)
   error.value = '';
   isSubmitting.value = true;
 
   await authStore.login(form);
+  console.log("it passed!")
   isSubmitting.value = false;
 
   if (authStore.error) {
     error.value = authStore.error;
     return;
   }
+  console.log("it passed here!!!")
 
   finishAuthentication();
 };
@@ -205,11 +208,11 @@ const redirectToTos = (form: CreateUserProxyDto) => {
   });
 };
 
-const isInDevelopment = computed(() => window.location.hostname === 'localhost' || window.location.hostname === 'mytpn.tijmensimons.nl');
+const isInDevelopment = computed(() => window.location.hostname === 'localhost' || window.location.hostname === 'mytpn.tijmensimons.nl' || window.location.hostname == 'tpn.test');
 
 const devAccounts = [
   { label: 'Admin', email: 'admin@gmail.com' },
-  { label: 'User', email: 'normaluser@gmail.com' },
+  { label: 'User1', email: 'user1@gmail.com' },
   { label: 'MyUser', email: 'myuser@gmail.com' },
 ];
 </script>

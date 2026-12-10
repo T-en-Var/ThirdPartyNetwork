@@ -44,7 +44,7 @@ class ApiClient {
 
       console.log(config.url)
       console.log(config)
-      confirm(config.url)
+      // confirm(config.url)
 
       if (config.headers['x-skip-auth-headers']) {
         delete config.headers['x-skip-auth-headers'];

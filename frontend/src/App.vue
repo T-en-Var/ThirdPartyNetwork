@@ -19,7 +19,7 @@
     />
     <AuthModal />
     <UnauthorizedModal />
-
+<!-- 
     <div
       style="position: fixed; z-index: 100000; width: 100px; height: 100px; background-color: red"
       @click="debug"
@@ -38,7 +38,7 @@
       @click="start"
     >
       <span>{{ timeLeft }}</span>
-    </div>
+    </div> -->
   </main>
 </template>
 
@@ -54,8 +54,8 @@ import { useGlobalStore } from './stores/global';
 import ToastManager from './components/toasts/ToastManager.vue';
 import AuthModal from '@/components/modals/AuthModal.vue';
 import UnauthorizedModal from '@/components/modals/UnauthorizedModal.vue';
-import { decodeJWT } from './lib/utils.ts';
-import type { AccessTokenClaims } from './types/token.ts';
+import { decodeJWT } from './lib/utils';
+import type { AccessTokenClaims } from './types/token';
 
 const router = useRouter();
 const route = useRoute();

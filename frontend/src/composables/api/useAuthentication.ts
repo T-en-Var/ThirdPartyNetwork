@@ -11,8 +11,20 @@ export default function useAuthentication() {
   };
 
   const loginMutation = useMutation<TokenPair, [email: string, password: string]>(
-    async (email, password) =>
-      await rawApi.post<TokenPair>('/auth/login', { email: email.trim(), password }),
+    async (email, password) => {
+      let resp;
+      try {
+        resp = await rawApi.post<TokenPair>('/auth/login', { email: email.trim(), password });
+      } catch (err) {
+        console.log('we got an error!', err);
+        throw err;
+      }
+      console.log('it was fine!');
+
+      console.log(resp);
+
+      return resp;
+    },
     { onSuccess },
   );
 
@@ -87,34 +99,56 @@ export default function useAuthentication() {
       refreshMutation.error.value,
   );
 
-  const login = (email: string, password: string) =>
-    loginMutation.execute(email, password).catch(() => undefined);
+  const resetError = () => {
+    loginMutation.error.value = null;
+    signUpMutation.error.value = null;
+    networkLoginMutation.error.value = null;
+    networkSignUpMutation.error.value = null;
+    refreshMutation.error.value = null;
+  };
 
-  const signUp = (
+  // if not awaiting .catch(...), network errors are thrown outside while the code thinks it was already returned succesful
+  // thanks claude :)
+
+  const login = async (email: string, password: string) => {
+    resetError();
+    await loginMutation.execute(email, password).catch(() => undefined);
+  };
+
+  const signUp = async (
     username: string,
     email: string,
     firstname: string,
     lastname: string,
     password: string,
-  ) =>
-    signUpMutation.execute(username, email, firstname, lastname, password).catch(() => undefined);
+  ) => {
+    resetError();
+    await signUpMutation.execute(username, email, firstname, lastname, password).catch(() => undefined);
+  };
 
-  const networkLogin = (networkId: string, email: string, password: string) =>
-    networkLoginMutation.execute(networkId, email, password).catch(() => undefined);
+  const networkLogin = async (networkId: string, email: string, password: string) => {
+    resetError();
+    await networkLoginMutation.execute(networkId, email, password).catch(() => undefined);
+  };
 
-  const networkSignUp = (
+  const networkSignUp = async (
     networkId: string,
     username: string,
     email: string,
     firstname: string,
     lastname: string,
     password: string,
-  ) =>
-    networkSignUpMutation
+  ) => {
+    resetError();
+    await networkSignUpMutation
       .execute(networkId, username, email, firstname, lastname, password)
       .catch(() => undefined);
+  };
 
-  const refreshTokens = () => refreshMutation.execute().catch(() => undefined);
+  const refreshTokens = () => {
+    resetError();
+    refreshMutation.execute().catch(() => undefined);
+  };
 
   return {
     loading,
