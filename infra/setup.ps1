@@ -47,7 +47,7 @@ try {
 
 # 2. Hosts file
 $hostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
-$entries = @("tpn.test", "api.tpn.test", "cdn.tpn.test")
+$entries = @("tpn.test", "api.tpn.test", "cdn.tpn.test", "pgadmin.tpn.test", "portainer.tpn.test")
 $hostsContent = Get-Content $hostsPath -Raw
 
 $toAdd = @()
