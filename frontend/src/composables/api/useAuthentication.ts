@@ -145,9 +145,9 @@ export default function useAuthentication() {
       .catch(() => undefined);
   };
 
-  const refreshTokens = () => {
+  const refreshTokens = async () => {
     resetError();
-    refreshMutation.execute().catch(() => undefined);
+    await refreshMutation.execute().catch(() => undefined);
   };
 
   return {

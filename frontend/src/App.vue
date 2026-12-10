@@ -19,11 +19,12 @@
     />
     <AuthModal />
     <UnauthorizedModal />
-<!-- 
+
     <div
       style="position: fixed; z-index: 100000; width: 100px; height: 100px; background-color: red"
       @click="debug"
     ></div>
+    
     <div
       style="
         position: fixed;
@@ -38,7 +39,7 @@
       @click="start"
     >
       <span>{{ timeLeft }}</span>
-    </div> -->
+    </div>
   </main>
 </template>
 
