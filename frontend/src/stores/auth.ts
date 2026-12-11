@@ -8,7 +8,15 @@ import useNetworks from '@/composables/api/useNetworks';
 import { clearAllHistoryStores } from './history';
 import useAuthentication from '@/composables/api/useAuthentication';
 import useUserProxy from '@/composables/api/useUserProxy';
-import type { AccessTokenClaims, CreateUserProxyDto, LoginDto, NetworkDto, NetworkLightDto, NetworkPermissionsCollectionDto, UserProxyDto } from '@/types';
+import type {
+  AccessTokenClaims,
+  CreateUserProxyDto,
+  LoginDto,
+  NetworkDto,
+  NetworkLightDto,
+  NetworkPermissionsCollectionDto,
+  UserProxyDto,
+} from '@/types';
 
 const ACCESS_TOKEN_KEY = 'access_token';
 
@@ -224,7 +232,9 @@ export const useAuthStore = defineStore('auth', () => {
 
   // --- Authentication Flow ---
   async function login(form: LoginDto) {
+    console.log("into login now")
     await auth.login(form.email, form.password);
+    console.log("The error is:", auth.error.value)
     await handleAuthenticated();
   }
 
